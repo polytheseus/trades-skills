@@ -118,5 +118,10 @@ ok(r.until === "10 November 2026", "valid 14");
 r = q.build(clone(base, { scope: "- Drain down and refill the heating system\n2) Supply and fit two radiators in bedrooms" }));
 ok(/   1\. Drain down/.test(r.text) && /   2\. Supply and fit/.test(r.text), "bullets stripped");
 
+r = q.build(clone(base, { kind: "estimate", ceiling: "900", number: "Q-0057" }));
+ok(/Reply to this estimate \(Q-0057\)/.test(r.text) && !/this quote/.test(r.text), "estimate says estimate in accept line");
+r = q.build(clone(base, { number: "Q-0057" }));
+ok(/Reply to this quote \(Q-0057\)/.test(r.text), "quote accept line");
+
 console.log(pass + " passed, " + fail + " failed");
 process.exit(fail ? 1 : 0);

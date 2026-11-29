@@ -190,7 +190,7 @@
         "   You can cancel this contract within 14 days of accepting it, without giving a reason. See the attached cancellation information and form.",
         "   If you'd like us to start within the 14 days, please tell us in writing. If you then cancel, you'll pay for the work done up to that point.", "");
     L.push(n++ + ". To go ahead",
-      "   Reply to this " + (o.number ? "quote (" + o.number + ")" : "message") + " saying \"I accept\", or sign below. This " + doc.toLowerCase() + " is valid until " + fmt(until) + ".",
+      "   Reply to this " + (o.number ? doc.toLowerCase() + " (" + o.number + ")" : "message") + " saying \"I accept\", or sign below. This " + doc.toLowerCase() + " is valid until " + fmt(until) + ".",
       "", "   Signed: ____________________    Date: __________");
 
     var first = String(o.customerName || "").trim().split(/\s+/)[0] || "[name]";
