@@ -7,7 +7,7 @@
 // legislation.gov.uk/uksi/2002/1675/article/4 (reference rate: Bank Rate on
 //   30 June for interest starting 1 Jul-31 Dec, on 31 December for 1 Jan-30 Jun)
 // bankofengland.co.uk/boeapps/database/Bank-Rate.asp (Bank Rate history)
-// Upkeep: add a row to REF_RATES every 1 January and 1 July.
+// Upkeep: every 1 January and 1 July add a row to REF_RATES, move KNOWN_UNTIL and the date in the "guess" message.
 (function () {
   // Bank Rate on each reference day, for interest that starts on or after `from`.
   var REF_RATES = [
@@ -18,9 +18,10 @@
     { from: "2025-01-01", base: 4.75 },  // 31 Dec 2024
     { from: "2025-07-01", base: 4.25 },  // 30 Jun 2025
     { from: "2026-01-01", base: 3.75 },  // 31 Dec 2025
-    { from: "2026-07-01", base: 3.75 }   // 30 Jun 2026
+    { from: "2026-07-01", base: 3.75 },  // 30 Jun 2026
+    { from: "2027-01-01", base: 4.0 }    // 31 Dec 2026
   ];
-  var KNOWN_UNTIL = "2026-12-31"; // last start date the table covers
+  var KNOWN_UNTIL = "2027-06-30"; // last start date the table covers
   var CURRENT_BASE = 4;           // Bank Rate now (raised 5 Nov 2026, held 17 Dec 2026; next decision 4 Feb 2027)
   var MONTHS = ["January", "February", "March", "April", "May", "June", "July",
     "August", "September", "October", "November", "December"];
@@ -180,7 +181,7 @@
       tr.appendChild(td); t.appendChild(tr);
     });
     out.appendChild(t);
-    if (res.guess) out.appendChild(el("p", "This debt went overdue after 31 December 2026, so the rate depends on the Bank Rate on 31 December 2026. We've used today's " + res.base.toFixed(2) + "%: check the Bank of England site and type the right figure in the Bank Rate box.", "li-warn"));
+    if (res.guess) out.appendChild(el("p", "This debt went overdue after 30 June 2027, so the rate depends on the Bank Rate on 30 June 2027. We've used today's " + res.base.toFixed(2) + "%: check the Bank of England site and type the right figure in the Bank Rate box.", "li-warn"));
     out.appendChild(el("p", res.consumer ? "Copy this into your final notice (only say you'll go to court if you will):" : "Copy this into your final reminder or a new invoice:"));
     var pre = el("pre", claimText(res, $("li-inv").value.trim() || undefined), "email");
     out.appendChild(pre);

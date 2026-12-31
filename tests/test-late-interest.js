@@ -15,7 +15,17 @@ eq(L.refRate(L.parse("2025-06-30")).base, 4.75, "Jun 2025 uses 31 Dec 2024");
 eq(L.refRate(L.parse("2025-07-01")).base, 4.25, "Jul 2025 uses 30 Jun 2025");
 eq(L.refRate(L.parse("2023-07-15")).base, 5.0, "Jul 2023");
 eq(L.refRate(L.parse("2022-12-31")).early, true, "before table");
-eq(L.refRate(L.parse("2027-01-01")).guess, true, "after table");
+eq(L.refRate(L.parse("2026-12-31")).base, 3.75, "31 Dec 2026 still uses 30 Jun 2026");
+eq(L.refRate(L.parse("2027-01-01")).base, 4, "Jan 2027 uses 31 Dec 2026");
+eq(L.refRate(L.parse("2027-01-01")).guess, undefined, "Jan 2027 is known");
+eq(L.refRate(L.parse("2027-06-30")).guess, undefined, "Jun 2027 is known");
+eq(L.refRate(L.parse("2027-07-01")).guess, true, "after table");
+// Interest starts the day after the due date, so an invoice due 31 Dec 2026 gets the new rate
+eq(L.calc({ amount: "1000", due: "2026-12-30", to: "2027-01-31" }).rate, 11.75, "due 30 Dec 2026");
+eq(L.calc({ amount: "1000", due: "2026-12-31", to: "2027-01-31" }).rate, 12, "due 31 Dec 2026");
+// Page example: £2,400 due 5 Jan 2027, worked to 15 Feb 2027
+var j = L.calc({ amount: "2400", due: "2027-01-05", to: "2027-02-15" });
+eq(j.days, 41, "Jan example days"); eq(j.interest, 32.35, "2400*0.12/365*41"); eq(j.total, 2502.35, "Jan example total");
 
 // gov.uk worked example: £1,000 at 8.5% for 50 days = £11.64 exact (gov.uk rounds the daily to 23p, giving £11.50)
 var r = L.calc({ amount: "1000", due: "2026-01-01", to: "2026-02-20", base: "0.5" });
@@ -52,7 +62,7 @@ eq(L.calc({ amount: "800", invoiceGot: "2026-09-30", to: "2026-10-26" }).notLate
 eq(L.calc({ amount: "1000", due: "2028-02-28", to: "2028-03-01", base: "4" }).days, 2, "leap day counted");
 
 // After the table: uses current Bank Rate and flags it
-r = L.calc({ amount: "1000", due: "2027-01-05", to: "2027-02-04" });
+r = L.calc({ amount: "1000", due: "2027-07-05", to: "2027-08-04" });
 eq(r.guess, true, "guess flagged");
 eq(r.base, 4, "current base used");
 
